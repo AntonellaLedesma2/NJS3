@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Lab | Proyecto 6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Botón de Tema Día/Noche -->
+    <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">🌙 Modo Noche</button>
+
+    <div class="tag">// USER_REGISTRATION_SYSTEM</div>
+    <h1>Registro <span class="gradient-text">Dinámico</span></h1>
+
+    <!-- Dashboard Principal en Grilla para evitar espacios vacíos -->
+    <main class="dashboard-grid">
+        
+        <!-- PANEL IZQUIERDO: Estadísticas funcionales -->
+        <aside class="panel-card stats-panel">
+            <h3>[ Sys_Status ]</h3>
+            <div class="stat-item">
+                <span class="stat-label">Estado del Servidor:</span>
+                <span class="stat-value pulse">ONLINE</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Total Registrados:</span>
+                <span id="stat-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Último Update:</span>
+                <span id="stat-time" class="stat-value">--:--:--</span>
+            </div>
+        </aside>
+
+        <!-- PANEL CENTRAL: Formulario y Resultado Principal -->
+        <section class="main-content">
+            <div class="form-container">
+                <!-- Alerta de validación innovadora -->
+                <div id="form-alert" class="alert-banner" style="display: none;"></div>
+
+                <form id="registroForm">
+                    <!-- Texto & Email -->
+                    <div class="row">
+                        <div class="input-field">
+                            <input type="text" id="nombre" placeholder="Nombre Completo" required>
+                        </div>
+                        <div class="input-field">
+                            <input type="email" id="correo" placeholder="Email" required>
+                        </div>
+                    </div>
+
+                    <!-- Number & Select -->
+                    <div class="row">
+                        <div class="input-field">
+                            <input type="number" id="edad" placeholder="Edad" min="1" max="99" required>
+                        </div>
+                        <div class="input-field">
+                            <select id="pais" required>
+                                <option value="" disabled selected>Selecciona País</option>
+                                <option value="Argentina">Argentina</option>
+                                <option value="España">España</option>
+                                <option value="México">México</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Radio Buttons -->
+                    <div class="radio-group">
+                        <label>Género:</label>
+                        <div class="radio-options">
+                            <input type="radio" name="genero" value="M" id="masc" required> 
+                            <label for="masc">M</label>
+                            <input type="radio" name="genero" value="F" id="fem"> 
+                            <label for="fem">F</label>
+                        </div>
+                    </div>
+
+                    <!-- Checkbox -->
+                    <div class="check-group">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">Suscribirse al boletín técnico</label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Procesar Registro —></button>
+                </form>
+            </div>
+
+            <!-- Contenedor dinámico para el resultado -->
+            <div id="resultado-container" class="display-data" style="display: none;">
+                <h3>Datos Procesados Exitosamente</h3>
+                <div id="display-inner"></div>
+            </div>
+        </section>
+
+        <!-- PANEL DERECHO: Historial de registros (Sesión) -->
+        <aside class="panel-card history-panel">
+            <h3>[ Registro_Log ]</h3>
+            <ul id="log-list" class="log-list">
+                <li class="empty-log">Esperando ingresos...</li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

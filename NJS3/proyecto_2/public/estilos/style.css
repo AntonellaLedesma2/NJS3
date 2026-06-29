@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+:root {
+    --bg-main: #0a0a0f;
+    --bg-card: linear-gradient(145deg, #1a1a2e, #13132a);
+    --border-card: #2a2a45;
+    --text-primary: #ffffff;
+    --text-secondary: #475569;
+    --neon-color: #7c3aed;
+    --shadow-color: rgba(124, 58, 237, 0.4);
+    --input-bg: #0d0d1c;
+}
+
+[data-theme="light"] {
+    --bg-main: #f1f5f9;
+    --bg-card: linear-gradient(145deg, #ffffff, #f8fafc);
+    --border-card: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --neon-color: #2563eb;
+    --shadow-color: rgba(37, 99, 235, 0.2);
+    --input-bg: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg-main);
+    min-height: 100vh;
+    padding: 4rem 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.main-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--text-primary); 
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    text-shadow: 0 0 10px var(--neon-color);
+}
+
+.dash-subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-shadow: 0 10px 20px var(--shadow-color);
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    border-color: var(--neon-color);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px var(--neon-color);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.card h3 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+/* Contenedor central de Subpáginas */
+.container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 35px var(--shadow-color);
+    transition: all 0.3s ease;
+}
+
+.container h2 {
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    background: var(--input-bg);
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    color: var(--text-primary);
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--neon-color), #5b21b6);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+.volver {
+    background: transparent;
+    color: var(--neon-color);
+    border: 1px solid var(--neon-color);
+}
+
+.resultado {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--neon-color);
+    margin-top: 15px;
+}
+
+.subtexto {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+#lista p {
+    color: var(--text-primary);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-card);
+    text-align: left;
+}
+
+/* Ajuste fino para celulares */
+@media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    .grid-container { grid-template-columns: 1fr; }
+    body { padding-top: 5rem; }
+}

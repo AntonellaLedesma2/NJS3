@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contar Hijos</title>
+    <link rel="stylesheet" href="/estilos/style.css">
+</head>
+<body>
+    <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙</button>
+    <div class="container">
+        <h2>👨‍👧‍👦 Elementos de Lista</h2>
+        <div id="lista">
+            <p>🔹 Elemento 1</p>
+            <p>🔹 Elemento 2</p>
+            <p>🔹 Elemento 3</p>
+            <p>🔹 Elemento 4</p>
+        </div>
+        <button onclick="contarHijos()">Analizar lista</button>
+        <p class="subtexto" style="margin-top: 15px;">Total detectado:</p>
+        <p id="resultadoHijos" class="resultado">--</p>
+        <a href="/"><button class="volver">⬅ Volver</button></a>
+    </div>
+    <script src="/js/script.js"></script>
+</body>
+</html>

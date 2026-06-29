@@ -1,0 +1,197 @@
+/* Variables para cambiar de Tema (Por defecto: Modo Noche Cyber) */
+:root[data-theme="dark"] {
+    --bg: #050505;
+    --cyan: #00f2ea;
+    --pink: #ff00ff;
+    --card: #111111;
+    --text: #ffffff;
+    --border: #222222;
+    --input-bg: #1a1a1a;
+    --panel-bg: #0d0d0d;
+    --output-bg: #0f1717;
+    --grid-line: rgba(255, 255, 255, 0.02);
+}
+
+:root[data-theme="light"] {
+    --bg: #f4f7f6;
+    --cyan: #008b8b;
+    --pink: #d100d1;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --border: #cccccc;
+    --input-bg: #eaeaea;
+    --panel-bg: #ebebeb;
+    --output-bg: #e2f0f0;
+    --grid-line: rgba(0, 0, 0, 0.03);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    background-color: var(--bg);
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+    background-size: 50px 100%;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Botón flotante Día/Noche */
+.theme-btn {
+    align-self: flex-end;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.theme-btn:hover {
+    border-color: var(--cyan);
+}
+
+.tag { color: var(--cyan); font-family: monospace; border: 1px solid var(--cyan); padding: 5px 10px; margin-bottom: 10px; font-size: 0.9rem;}
+h1 { font-size: 2.5rem; margin-bottom: 30px; text-transform: uppercase; text-align: center; }
+.gradient-text { background: linear-gradient(90deg, var(--cyan), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* DISEÑO RESPONSIVE: Grid de 3 columnas para PC, se apila en móviles */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Paneles Laterales Estables */
+.panel-card {
+    background: var(--panel-bg);
+    border: 1px dashed var(--border);
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content;
+}
+.panel-card h3 {
+    font-family: monospace;
+    color: var(--pink);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* Componentes del Panel Izquierdo (Estadísticas) */
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+.stat-value { font-weight: bold; color: var(--cyan); }
+.pulse { animation: blink 1.5s infinite; }
+@keyframes blink { 50% { opacity: 0.4; } }
+
+/* Componentes del Panel Derecho (Historial) */
+.log-list { list-style: none; font-family: monospace; font-size: 0.85rem; max-height: 200px; overflow-y: auto; }
+.log-list li { margin-bottom: 8px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 4px;}
+.log-arrow { color: var(--cyan); margin-right: 5px; }
+.empty-log { color: #888; font-style: italic; }
+
+/* Contenedor del Formulario */
+.form-container {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 100%;
+}
+
+/* Control de filas responsivas */
+.row { display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px; }
+.input-field { width: 100%; }
+
+input, select {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px;
+    width: 100%;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+input:focus, select:focus { border-color: var(--cyan); outline: none; }
+
+/* Estilos de Radio y Checkbox */
+.radio-group, .check-group { margin-bottom: 20px; font-size: 0.95rem; }
+.radio-options { display: flex; gap: 15px; margin-top: 8px; align-items: center;}
+.radio-options input { width: auto; cursor: pointer; }
+.check-group { display: flex; align-items: center; gap: 10px; }
+.check-group input { width: auto; cursor: pointer; }
+
+/* Botones */
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid var(--pink);
+    color: var(--pink);
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+.btn-submit:hover { background: var(--pink); color: #000; box-shadow: 0 0 15px var(--pink); }
+
+/* Banners de Alerta Innovadores */
+.alert-banner {
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    font-family: monospace;
+}
+.alert-error { background: rgba(255, 0, 0, 0.15); border: 1px solid #ff0000; color: #ff6666; }
+.alert-success { background: rgba(0, 255, 0, 0.15); border: 1px solid #00ff00; color: #66ff66; }
+
+/* Contenedor e Inyección de datos */
+.display-data {
+    margin-top: 25px;
+    border-left: 4px solid var(--cyan);
+    background: var(--output-bg);
+    padding: 20px;
+    border-radius: 0 8px 8px 0;
+    animation: slideIn 0.4s ease-out;
+}
+.display-data h3 { font-size: 1.1rem; margin-bottom: 15px; color: var(--cyan); text-transform: uppercase;}
+.output-grid { display: grid; grid-template-columns: 1fr; gap: 10px; font-family: monospace; }
+.output-grid p span { color: var(--cyan); font-weight: bold; }
+
+@keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- MEDIA QUERIES (BREAKPOINTS) PARA RESPONSIVIDAD TOTAL --- */
+
+/* Pantallas Medianas (Tabletas hacia arriba) */
+@media (min-width: 600px) {
+    .row { flex-direction: row; }
+    .output-grid { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 3.5rem; }
+}
+
+/* Pantallas Grandes (Escritorio - Activación total de la grilla sin huecos vacíos) */
+@media (min-width: 950px) {
+    .dashboard-grid {
+        grid-template-columns: 250px 1fr 280px;
+        align-items: start;
+    }
+    .panel-card { position: sticky; top: 20px; } /* Se quedan fijos al hacer scroll */
+}

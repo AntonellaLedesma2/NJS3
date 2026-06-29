@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM_LAB // V1.0</title>
+    <link rel="stylesheet" href="/estilos/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">DOM_LAB <span>// V1.0</span></div>
+        <button id="theme-toggle" class="btn-theme">
+            <span id="theme-icon">☀️</span>
+            <span id="theme-text">Modo Claro</span>
+        </button>
+    </header>
+
+    <main class="dashboard-grid">
+        
+        <section class="column left-column">
+            <div class="section-title">// ACCIONES</div>
+            
+            <div class="card" id="card-h1" onclick="toggleCard('h1')">
+                <div class="card-front">
+                    <span class="card-icon">✏️</span>
+                    <h3>Manipular Texto H1</h3>
+                    <p class="card-desc">Crea y modifica elementos de texto en tiempo real.</p>
+                </div>
+                <div class="card-content">
+                    <h3>Opciones de Texto</h3>
+                    <div class="btn-group">
+                        <button onclick="event.stopPropagation(); crearH1()">Crear H1</button>
+                        <button onclick="event.stopPropagation(); cambiarTextoH1()">Cambiar Texto</button>
+                        <button onclick="event.stopPropagation(); cambiarColorH1()">Cambiar Color</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="card-imagen" onclick="toggleCard('imagen')">
+                <div class="card-front">
+                    <span class="card-icon">🖼️</span>
+                    <h3>Manipular Imágenes</h3>
+                    <p class="card-desc">Carga dinámicamente imágenes externas o locales.</p>
+                </div>
+                <div class="card-content">
+                    <h3>Opciones de Imagen</h3>
+                    <div class="btn-group">
+                        <button onclick="event.stopPropagation(); cargarImagenDesdeCodigo('https://images.unsplash.com/photo-1513635269975-59663e0ca1ad?auto=format&fit=crop&w=500&q=80', 'Londres')">Cargar Londres</button>
+                        <button onclick="event.stopPropagation(); cargarImagenDesdeCodigo('https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=500&q=80', 'Estambul')">Cargar Estambul</button>
+                        <button onclick="event.stopPropagation(); cambiarTamanoImagen()">Cambiar Tamaño</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card elements-list-card">
+                <div class="section-title" style="padding: 0; margin-bottom: 10px;">// NODOS EN EL DOM ACTIVE</div>
+                <ul class="dom-list">
+                    <li><span class="dot green"></span> Google - Buscador Activo</li>
+                    <li><span class="dot blue"></span> Wikipedia - Enciclopedia</li>
+                    <li><span class="dot pink"></span> Twitter / X - Social Lab</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="column right-column">
+            <div class="section-title">// CONSOLE — DOM OUTPUT</div>
+            
+            <div class="card console-card">
+                <div class="console-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="console-title">Live Output</span>
+                </div>
+                
+                <div class="card-content-display">
+                    <div id="zona-interactiva">
+                        <p id="placeholder">Esperando interacciones del laboratorio...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

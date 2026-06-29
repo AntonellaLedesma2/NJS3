@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulación Dinámica | Lab Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">Modo Día ☀️</button>
+            <br>
+            <div class="tag">// DOM MANIPULATION LAB</div>
+            <h1>Manipulación <span class="gradient-text">Dinámica</span></h1>
+            <p class="subtitle">Crea y modifica nodos en tiempo real · Express + Vanilla JS</p>
+        </header>
+
+        <!-- Área Central de dos columnas funcional sin espacios vacíos -->
+        <div class="main-grid">
+            <!-- Zona de renderizado de elementos -->
+            <div class="interactive-zone" id="display"></div>
+
+            <!-- Panel Lateral de Logs en tiempo real -->
+            <div class="log-panel">
+                <h2>Log del Sistema (Real-Time)</h2>
+                <div class="log-content" id="logContent">
+                    <div class="log-entry">[00:00:00] Sistema inicializado listo para inyección.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de Control -->
+        <div class="controls">
+            <button class="btn-lab" onclick="addHTML('text')">Texto H1</button>
+            <button class="btn-lab" onclick="addHTML('image')">Imagen</button>
+        </div>
+
+        <!-- Estadísticas del Footer -->
+        <footer>
+            <div class="footer-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="count-nodos">0</div>
+                    <div class="stat-label">Nodos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="count-attributes">0</div>
+                    <div class="stat-label">Atributos Totales</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="current-time">00:00:00</div>
+                    <div class="stat-label">Hora Local</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Interactivo</title>
+    <link rel="stylesheet" href="/estilos/style.css">
+</head>
+<body>
+    <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <div class="main-wrapper">
+        <h1>Dashboard Interactivo</h1>
+        <p class="dash-subtitle">Seleccioná una herramienta</p>
+
+        <div class="grid-container">
+            <a href="/tiempo" class="card-link"><div class="card"><span class="card-icon">⏰</span><h3>Hora</h3></div></a>
+            <a href="/suma" class="card-link"><div class="card"><span class="card-icon">➕</span><h3>Suma</h3></div></a>
+            <a href="/saludo" class="card-link"><div class="card"><span class="card-icon">👋</span><h3>Saludo</h3></div></a>
+            <a href="/color" class="card-link"><div class="card"><span class="card-icon">🎨</span><h3>Color</h3></div></a>
+            <a href="/contador" class="card-link"><div class="card"><span class="card-icon">🔢</span><h3>Contador</h3></div></a>
+            <a href="/hijos" class="card-link"><div class="card"><span class="card-icon">👨‍👧‍👦</span><h3>Hijos</h3></div></a>
+        </div>
+    </div>
+    <script src="/js/script.js"></script>
+</body>
+</html>

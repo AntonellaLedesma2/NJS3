@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Lab — Nodos</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <header class="app-header">
+        <div class="app-logo">DOM<span>_</span>LAB <span>// v1.0</span></div>
+        <div class="header-actions">
+            <button id="themeBtn" class="theme-toggle" onclick="toggleTheme()">🌙 Modo Noche</button>
+            <a href="/" class="back-btn">← Inicio</a>
+        </div>
+    </header>
+
+    <div class="panel-left">
+
+        <div>
+            <p class="panel-title">// Acciones</p>
+            <div class="action-card">
+                <h3>Crear nodos &lt;a&gt;</h3>
+                <p>Genera 5 elementos anchor en el DOM, cada uno apuntando a una URL de origen distinta.</p>
+                <button class="action-btn create" onclick="crearNodos()">
+                    <span>Crear 5 nodos</span>
+                    <span class="btn-icon">⊕</span>
+                </button>
+            </div>
+        </div>
+
+        <div>
+            <div class="action-card">
+                <h3>Modificar atributos</h3>
+                <p>Cambia el atributo <code>href</code> y el texto de cada nodo. Cada cambio se registra en la consola.</p>
+                <button class="action-btn modify" onclick="modificarNodos()">
+                    <span>Modificar atributos</span>
+                    <span class="btn-icon">⇄</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="nodes-section">
+            <p class="panel-title">// Nodos en el DOM</p>
+            <div id="contenedorLinks"></div>
+        </div>
+
+        <!-- SECCIÓN DE RESPALDO DE ESPACIO VACÍO CON FUNCIONALIDADES MOCK -->
+        <div class="extra-widgets">
+            <div class="widget-box">
+                <h4>System Status</h4>
+                <p>Nodos Activos: <span id="domNodesCount" style="color: var(--accent2)">0</span></p>
+                <p>Clicks de sesión: <span id="clickCounter" style="color: var(--accent)">0</span></p>
+            </div>
+            <div class="widget-box">
+                <h4>Local Telemetry</h4>
+                <p>Hora Local: <span id="liveClock" style="color: var(--accent)">--:--:--</span></p>
+                <p>Environment: <span style="color: #7dd3fc">Development</span></p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel-right">
+        <div class="console-container">
+            <div class="console-header">
+                <div class="console-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="console-label">CONSOLE — DOM OUTPUT</span>
+            </div>
+
+            <div class="console-body" id="consola">
+                <div class="empty-state">
+                    <div class="icon">⌨</div>
+                    <div class="msg">Esperando acciones...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="/js/script.js"></script>
+</body>
+</html>
